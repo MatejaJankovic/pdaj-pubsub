@@ -1,0 +1,11 @@
+[package]
+name = "loadgen"
+version = "0.1.0"
+edition = "2021"
+description = "Generator opterećenja za pub/sub servere (isti za Rust i Kotlin server)"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "macros", "time"] }
+futures-util = "0.3"
+hdrhistogram = "7"
+clap = { version = "4", features = ["derive"] }
