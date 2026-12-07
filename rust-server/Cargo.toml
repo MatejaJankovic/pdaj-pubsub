@@ -1,0 +1,12 @@
+[package]
+name = "rust-server"
+version = "0.1.0"
+edition = "2021"
+description = "Asinhroni pub/sub server (tokio) za PDAJ seminarski"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "macros", "signal"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+futures-util = "0.3"
+bytes = "1"
+clap = { version = "4", features = ["derive"] }
