@@ -1,0 +1,11 @@
+/target/
+kotlin-server/target/
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+~$*
+node_modules/
+# Izlaz merenja i generisani grafici
+results/
+docs/figures/
