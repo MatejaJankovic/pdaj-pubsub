@@ -132,9 +132,22 @@ def test_line_too_long_closes_connection(connect):
         # Posle greške server zatvara vezu.
         client.recv()
         raise AssertionError("veza je trebalo da bude zatvorena")
+    except TimeoutError:
+        raise AssertionError("server nije odgovorio ili nije zatvorio vezu")
     except (ConnectionError, OSError):
         # Server može zatvoriti vezu pre nego što pročitamo ERROR (TCP RST zbog
         # nepročitanih podataka); i to je ispravno ponašanje.
+        pass
+
+
+def test_invalid_utf8_closes_connection(connect):
+    client = connect()
+    client.send_raw(b"PUBLISH t \xc3\x28\n")
+    assert client.recv() == "ERROR invalid utf-8"
+    try:
+        client.recv()
+        raise AssertionError("veza je trebalo da bude zatvorena")
+    except ConnectionError:
         pass
 
 
