@@ -35,7 +35,7 @@ a tema i poruka se razlikuju.
 |---|---|
 | `OK SUBSCRIBE <topic>` / `OK UNSUBSCRIBE <topic>` | potvrda pretplate/odjave |
 | `MESSAGE <topic> <message>` | isporuka objavljene poruke pretplatniku |
-| `ERROR <razlog>` | neispravna komanda; veza ostaje otvorena (osim za `line too long`) |
+| `ERROR <razlog>` | neispravna komanda; veza ostaje otvorena (osim za `line too long` i `invalid utf-8`) |
 
 Razlozi grešaka (isti tekst u oba servera):
 
@@ -52,8 +52,10 @@ Razlozi grešaka (isti tekst u oba servera):
 ## Redosled i isporuka
 
 - Poruke jednom klijentu stižu redom kojim ih je server obradio.
-- Odgovori `OK`/`ERROR` idu kroz isti red kao i `MESSAGE`, pa klijent vidi `OK SUBSCRIBE x`
-  pre prve poruke sa teme `x`.
+- Odgovori `OK`/`ERROR` idu kroz isti red kao i `MESSAGE`. Kada klijent primi `OK SUBSCRIBE x`,
+  pretplata je sigurno aktivna.
+- Poruka objavljena baš u trenutku pretplate ili odjave može stići i neposredno pre
+  `OK SUBSCRIBE x`, odnosno posle `OK UNSUBSCRIBE x`.
 
 ## Spori potrošači
 
