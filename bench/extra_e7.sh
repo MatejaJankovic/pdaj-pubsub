@@ -13,9 +13,9 @@ $P --warmup 0 --out results/e7_cold.csv
 $P --warmup 25 --out results/e7_warm.csv
 
 for size in 128 65536; do
-    JVM_EXTRA="-Xlog:gc:file=/root/gc-$size.log" \
+    JVM_EXTRA="-Xlog:gc:file=$HOME/gc-$size.log" \
         $PYTHON -u bench/run_matrix.py --single --servers kotlin --reps 1 --msg-size "$size" \
         --out results/gc_probe.csv
 done
-cp /root/gc-128.log /root/gc-65536.log results/logs/ 2>/dev/null
+cp "$HOME/gc-128.log" "$HOME/gc-65536.log" results/logs/ 2>/dev/null
 echo "E7 GOTOVO"

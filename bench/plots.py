@@ -21,9 +21,8 @@ from matplotlib.ticker import FuncFormatter, LogLocator  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FIGURES = ROOT / "docs" / "figures"
 
-# Paleta: kategorijski slotovi 1-3 (provereno validatorom: najgori CVD ΔE 12.6, normalno 28.1).
-# Narandžasta i zelena imaju kontrast ispod 3:1 prema beloj, zato svaka serija ima i oblik
-# markera i direktnu oznaku, a uz svaki grafik ide tabela u summary.md.
+# Boje serija. Svaka serija ima i svoj oblik markera i direktnu oznaku, da se razlikuju i bez
+# boje, a uz svaki grafik ide tabela u summary.md.
 SERVERS = {
     "rust": dict(label="Rust (tokio)", short="Rust", color="#257de0", marker="o"),
     "kotlin": dict(label="Kotlin (korutine)", short="Kotlin", color="#f47230", marker="s"),

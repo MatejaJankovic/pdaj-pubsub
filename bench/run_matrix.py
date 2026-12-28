@@ -3,7 +3,8 @@
 
 Za svako merenje:
   1. pokreće svež proces servera, vezan za SERVER_CPUS (taskset);
-  2. u pozadinskoj niti uzorkuje CPU% i RSS servera (psutil, svakih 0,5 s);
+  2. u pozadinskoj niti uzorkuje CPU% i RSS servera (psutil, svakih 0,5 s), od početka
+     prozora merenja do kraja loadgen-a, dakle i tokom 3 s čekanja na poruke u letu;
   3. pokreće loadgen, vezan za LOADGEN_CPUS, koji meri propusnost i latenciju;
   4. gasi server (SIGINT) i spaja rezultate loadgen-a i monitora u jedan CSV red.
 
@@ -96,7 +97,7 @@ class Monitor(threading.Thread):
         super().__init__(daemon=True)
         self.proc = psutil.Process(pid)
         self.interval = interval
-        self.measuring = threading.Event()  # uzorci se beleže samo u prozoru merenja
+        self.measuring = threading.Event()  # uzorci se beleže od početka prozora merenja
         self.stopped = threading.Event()
         self.cpu: list[float] = []
         self.rss: list[float] = []
@@ -149,7 +150,8 @@ def run_once(server: str, cfg: dict, args, experiment: str, rep: int) -> dict:
     out_thread = threading.Thread(target=lambda: log.write(proc.stdout.read()), daemon=True)
     out_thread.start()
 
-    # 2. Monitor: meri samo tokom prozora merenja (posle povezivanja i zagrevanja).
+    # 2. Monitor: beleži od početka prozora merenja (posle povezivanja i zagrevanja) do kraja
+    # loadgen-a. U prosek CPU-a zato ulaze i 3 s čekanja na kraju (vidi rad, 7.3).
     monitor = Monitor(proc.pid)
     monitor.start()
 
