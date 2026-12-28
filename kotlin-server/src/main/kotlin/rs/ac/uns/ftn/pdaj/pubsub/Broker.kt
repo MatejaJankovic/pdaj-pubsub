@@ -12,8 +12,8 @@ typealias ClientId = Long
  * Ogledalo `rust-server/src/broker.rs`.
  *
  * Razlika u odnosu na Rust:
- *  - Rust: `Arc<Broker>` + `RwLock<HashMap<...>>`. Kompajler NE DOZVOLJAVA pristup mapi iz
- *    više niti bez brave (`HashMap` nije `Sync`), pa je brava obavezna.
+ *  - Rust: `Arc<Broker>` + `RwLock<HashMap<...>>`. Kompajler NE DOZVOLJAVA izmenu mape iz više
+ *    niti bez brave: `insert` traži `&mut`, a `Arc` daje samo `&`, pa je brava obavezna.
  *  - Kotlin/JVM: `ConcurrentHashMap` iz standardne biblioteke dozvoljava istovremeno čitanje
  *    bez zaključavanja i fino zaključavanje pri upisu (po "korpi", ne cele mape). Ali ništa
  *    nas ne bi sprečilo da greškom koristimo običan `HashMap` iz više niti; to bi bila greška

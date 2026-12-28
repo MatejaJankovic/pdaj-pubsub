@@ -53,12 +53,13 @@ fun main(args: Array<String>) {
 
     // Dispečer (dispatcher) određuje na kojim nitima se korutine izvršavaju.
     // Broj niti je ograničen na `workers`, kao `worker_threads` u tokio-u, da bi poređenje bilo fer.
+    // Ktor čita i piše sokete na `Dispatchers.IO`, pa proces ima i dodatne niti (vidi rad, 7.3).
     val dispatcher: CoroutineDispatcher = when (config.dispatcher) {
         // Idiomatski izbor: `Dispatchers.Default` je planer sa krađom posla (work stealing),
         // napravljen baš za korutine, kao tokio-ov multi-thread runtime.
         "default" -> Dispatchers.Default.limitedParallelism(config.workers)
         // Obični Java bazen niti: zajednički red sa bravom i buđenje niti preko
-        // `LockSupport.park/unpark`. Ostavljeno radi poređenja (vidi rad, E1).
+        // `LockSupport.park/unpark`. Ostavljeno radi poređenja (vidi rad, 8.4 i 9.4).
         "fixed" -> {
             val threadNumber = AtomicInteger()
             Executors.newFixedThreadPool(config.workers) { task ->

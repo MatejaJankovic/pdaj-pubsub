@@ -21,7 +21,7 @@ private val ERROR_INVALID_UTF8 = "ERROR invalid utf-8\n".encodeToByteArray()
 /**
  * Obrada jedne klijentske konekcije. Ogledalo `rust-server/src/connection.rs`.
  *
- * Svaka konekcija ima DVE korutine:
+ * Svaka konekcija ima DVE naše korutine (ktor za svaki soket pokreće još dve, na `Dispatchers.IO`):
  *   1. reader (ova funkcija): čita linije, parsira komande i poziva broker;
  *   2. writer (`writerLoop`): jedina piše u soket; čita poruke iz `Channel`-a klijenta.
  *
@@ -80,7 +80,8 @@ suspend fun handleConnection(socket: Socket, id: ClientId, broker: Broker) {
 
                     if (reply != null) {
                         // Potvrde se ne odbacuju: `send` suspenduje dok ne bude mesta u redu.
-                        // Idu kroz isti red kao MESSAGE, pa je redosled očuvan.
+                        // Klijent je do ovog trenutka već u brokeru: kada primi OK, pretplata je
+                        // aktivna, ali MESSAGE objavljen u istom trenutku može stići i pre OK.
                         queue.send(reply.encodeToByteArray())
                     }
                 }

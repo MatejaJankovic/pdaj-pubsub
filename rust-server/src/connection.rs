@@ -86,15 +86,16 @@ pub async fn handle_connection(stream: TcpStream, id: ClientId, broker: Arc<Brok
 
         if let Some(reply) = reply {
             // Potvrde se ne odbacuju: `send().await` čeka mesto u redu.
-            // Idu kroz isti red kao MESSAGE, pa je redosled očuvan.
+            // Klijent je do ovog trenutka već u brokeru: kada primi OK, pretplata je aktivna,
+            // ali MESSAGE objavljen baš u istom trenutku može stići i neposredno pre OK.
             if tx.send(Bytes::from(reply)).await.is_err() {
                 break; // writer je završio (greška pri pisanju), nema svrhe nastaviti
             }
         }
     }
 
-    // Čišćenje: broker briše svoje klonove `tx`. Kada `drop(tx)` ukloni i poslednji,
-    // `rx.recv()` u writer-u vraća `None`, writer isprazni red i završava.
+    // Čišćenje: broker briše svoje klonove `tx`, a `drop(tx)` uklanja i poslednji. Writer tada
+    // pošalje preostale poruke iz reda, zatim iz `rx.recv()` dobije `None` i završava.
     broker.remove_client(id, &my_topics);
     drop(tx);
     let _ = writer.await;
