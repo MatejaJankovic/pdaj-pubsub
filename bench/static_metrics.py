@@ -6,7 +6,7 @@
   - veličina izvršnog fajla (Rust) naspram fat jar-a (Kotlin);
   - vreme pokretanja (do linije "listening") i memorija praznog servera.
 
-Upotreba:  python bench/static_metrics.py
+Upotreba:  "$PYTHON" bench/static_metrics.py   (posle: source bench/common.sh)
 Rezultat:  results/static.csv i results/static.md
 """
 

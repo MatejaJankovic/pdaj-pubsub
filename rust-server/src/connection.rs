@@ -107,7 +107,8 @@ pub async fn handle_connection(stream: TcpStream, id: ClientId, broker: Arc<Brok
 /// (`try_recv`) i tek onda radimo `flush`. Pod opterećenjem to znači manje
 /// sistemskih poziva (`write`) za isti broj poruka.
 async fn writer_task(write_half: OwnedWriteHalf, mut rx: mpsc::Receiver<Bytes>) {
-    // Podrazumevani bafer od 8 KB (isto kao u Kotlin serveru).
+    // Podrazumevani bafer od 8 KB; okviri od 8 KB i veći idu direktno u soket, bez kopiranja.
+    // Kotlin server ovde koristi ktor-ov izlazni kanal, koji prima znatno više (vidi rad, 6.1).
     let mut writer = BufWriter::new(write_half);
     while let Some(frame) = rx.recv().await {
         if writer.write_all(&frame).await.is_err() {

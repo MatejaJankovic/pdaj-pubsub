@@ -69,8 +69,8 @@ source bench/common.sh && build_server kotlin     # build oba servera i loadgen-
 "$PYTHON" bench/plots.py                          # grafici i tabele iz results/results.csv
 ```
 
-Server radi na procesorima 0–3, a loadgen na 4–7 (`taskset`). Planeri oba servera imaju 4 radne niti;
-Kotlin proces ima i dodatne (ktor čita i piše sokete na `Dispatchers.IO`, uz niti JVM-a).
+Server radi na procesorima 0–3, a loadgen na 4–7 (`taskset`). Oba servera izvršavaju najviše 4
+zadatka istovremeno; Kotlin proces ima i dodatne niti (ktor čita i piše sokete na `Dispatchers.IO`, uz niti JVM-a).
 Svako merenje: 10 s zagrevanja, 30 s merenja, medijana od 3 ponavljanja.
 
 | Eksperiment | Šta se menja |

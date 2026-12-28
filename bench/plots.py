@@ -3,7 +3,7 @@
 
 Za svaku konfiguraciju se uzima MEDIJANA ponavljanja.
 
-Upotreba:  python bench/plots.py [results/results.csv]
+Upotreba:  "$PYTHON" bench/plots.py [results/results.csv]   (posle: source bench/common.sh)
 """
 
 from __future__ import annotations

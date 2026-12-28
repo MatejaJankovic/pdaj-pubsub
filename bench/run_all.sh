@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kompletan niz merenja za rad (~3 h). Napredak: results/full_run.log
+# Kompletan niz merenja za rad (~3 h). Napredak se ispisuje u terminalu.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/bench/common.sh"

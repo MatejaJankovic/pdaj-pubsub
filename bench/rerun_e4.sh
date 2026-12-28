@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ponovljeno E4 (Rust i Kotlin): prvo merenje je u opsegu 5k–10k objava/s imalo smetnju
+# Ponovljeno E4 (Rust i Kotlin): prvo merenje je u više tačaka (5k–10k i 200k objava/s) imalo smetnju
 # iz okruženja (porasla je latencija oba servera). Rezultat ide u poseban fajl.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -11,10 +11,10 @@ Za svako merenje:
 Serveri se smenjuju (rust, kotlin, rust, kotlin...), da bi spore promene stanja
 računara (temperatura, pozadinski procesi) podjednako uticale na oba.
 
-Primeri:
-  python bench/run_matrix.py --experiments E1 --reps 3
-  python bench/run_matrix.py --experiments all --quick       # kratka proba svega
-  python bench/run_matrix.py --single --subscribers 500 --rate 5000
+Primeri (posle: source bench/common.sh):
+  "$PYTHON" bench/run_matrix.py --experiments E1 --reps 3
+  "$PYTHON" bench/run_matrix.py --experiments all --quick    # kratka proba svega
+  "$PYTHON" bench/run_matrix.py --single --subscribers 500 --rate 5000
 """
 
 from __future__ import annotations

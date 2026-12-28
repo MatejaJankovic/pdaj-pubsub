@@ -52,7 +52,7 @@ fun main(args: Array<String>) {
     val config = parseArgs(args)
 
     // Dispečer (dispatcher) određuje na kojim nitima se korutine izvršavaju.
-    // Broj niti je ograničen na `workers`, kao `worker_threads` u tokio-u, da bi poređenje bilo fer.
+    // Najviše `workers` korutina radi istovremeno, kao `worker_threads` u tokio-u, da bi poređenje bilo fer.
     // Ktor čita i piše sokete na `Dispatchers.IO`, pa proces ima i dodatne niti (vidi rad, 7.3).
     val dispatcher: CoroutineDispatcher = when (config.dispatcher) {
         // Idiomatski izbor: `Dispatchers.Default` je planer sa krađom posla (work stealing),
