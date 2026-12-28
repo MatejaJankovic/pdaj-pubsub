@@ -31,6 +31,7 @@ Sve se pokreće u Linuxu (WSL 2, Ubuntu 24.04):
 ```bash
 sudo apt install build-essential openjdk-21-jdk-headless maven python3-venv
 curl https://sh.rustup.rs -sSf | sh      # Rust (stable)
+source ~/.cargo/env
 ```
 
 Python okruženje (`~/pdaj-venv`) i build pravi `bench/common.sh` pri prvom pokretanju testova.
@@ -42,7 +43,8 @@ Python okruženje (`~/pdaj-venv`) i build pravi `bench/common.sh` pri prvom pokr
 cargo run --release -p rust-server -- --port 7000 --workers 4
 
 # Kotlin server
-cd kotlin-server && mvn package && java -jar target/kotlin-server.jar --port 7000 --workers 4
+(cd kotlin-server && mvn package)
+java -jar kotlin-server/target/kotlin-server.jar --port 7000 --workers 4
 
 # Ručna proba (u dva terminala)
 nc localhost 7000        # SUBSCRIBE sport
@@ -53,8 +55,8 @@ nc localhost 7000        # PUBLISH sport Zvezda je pobedila 3:1
 
 ```bash
 cargo test                       # unit testovi (Rust: parser i broker)
-cd kotlin-server && mvn test     # unit testovi (Kotlin: parser, LineReader, broker)
-./tests/run_tests.sh rust        # 14 black-box testova protokola nad Rust serverom
+(cd kotlin-server && mvn test)   # unit testovi (Kotlin: parser, LineReader, broker)
+./tests/run_tests.sh rust        # 15 black-box testova protokola nad Rust serverom
 ./tests/run_tests.sh kotlin      # isti testovi nad Kotlin serverom
 ```
 
@@ -62,12 +64,13 @@ cd kotlin-server && mvn test     # unit testovi (Kotlin: parser, LineReader, bro
 
 ```bash
 source bench/common.sh && build_server kotlin     # build oba servera i loadgen-a
-python bench/run_matrix.py --experiments all      # E1–E5, 3 ponavljanja (~2 h)
-python bench/static_metrics.py                    # E6
-python bench/plots.py                             # grafici i tabele iz results/results.csv
+"$PYTHON" bench/run_matrix.py --experiments all   # E1–E5, 3 ponavljanja (~2 h)
+"$PYTHON" bench/static_metrics.py                 # E6
+"$PYTHON" bench/plots.py                          # grafici i tabele iz results/results.csv
 ```
 
-Server radi na procesorima 0–3, a loadgen na 4–7 (`taskset`), oba sa 4 radne niti.
+Server radi na procesorima 0–3, a loadgen na 4–7 (`taskset`). Planeri oba servera imaju 4 radne niti;
+Kotlin proces ima i dodatne (ktor čita i piše sokete na `Dispatchers.IO`, uz niti JVM-a).
 Svako merenje: 10 s zagrevanja, 30 s merenja, medijana od 3 ponavljanja.
 
 | Eksperiment | Šta se menja |
@@ -80,6 +83,7 @@ Svako merenje: 10 s zagrevanja, 30 s merenja, medijana od 3 ponavljanja.
 | E6 | linije koda, vreme build-a, veličina programa, vreme pokretanja |
 | E7 | zagrevanje JVM-a: prvih 5 s rada naspram 5 s posle 25 s (`bench/extra_e7.sh`) |
 
-Rezultati se upisuju u `results/` (CSV, logovi), a grafici u `docs/figures/`. Skripte
-`bench/rerun_*.sh` ponavljaju pojedinačne eksperimente (E2, E4 i E3 sa porukama od 64 KB) u poseban
-CSV fajl, kada je prvo merenje imalo smetnju iz okruženja.
+Rezultati se upisuju u `results/` (CSV, logovi), a grafici u `docs/figures/`. Ta dva foldera nisu u
+repozitorijumu; izmerene vrednosti su u radu. Skripte `bench/rerun_*.sh` ponavljaju pojedinačne
+eksperimente (E2, E4 i E3 sa porukama od 64 KB) u poseban CSV fajl, kada je prvo merenje imalo smetnju
+iz okruženja.
